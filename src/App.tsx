@@ -1,5 +1,5 @@
 
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./App.css";
 
 const roles = [
@@ -149,6 +149,181 @@ const projects: Project[] = [
   },
 ];
 
+
+type Language = "ua" | "en" | "pl";
+
+const translations = {
+  ua: {
+    navProjects: "Проєкти", navTech: "Технології", navContact: "Контакти",
+    viewGithub: "Переглянути GitHub",
+    projectsTitle: "Проєкти",
+    projectsSubtitle: "Вибрані проєкти, застосунки та розробки.",
+    platform: "Платформа", developmentStage: "Етап розробки",
+    documentation: "Документація проєкту",
+    previous: "Попередній скриншот", next: "Наступний скриншот",
+    overview: "Огляд", features: "Можливості", technologies: "Технології",
+    architecture: "Архітектура", contents: "ЗМІСТ",
+    introduction: "01 / ВСТУП", capabilities: "02 / МОЖЛИВОСТІ",
+    techStack: "03 / ТЕХНОЛОГІЇ", technicalDetails: "04 / ТЕХНІЧНІ ДЕТАЛІ",
+    techTitle: "Технології", contactTitle: "Контакти",
+    email: "Електронна пошта", github: "GitHub",
+    footer: "Розробник програмного забезпечення",
+    stages: {
+      "In Development": "У розробці",
+      "Development": "Розробка",
+      "Early Development": "Рання стадія розробки"
+    },
+    platforms: { "Windows": "Windows", "Web": "Веб", "Windows / PC": "Windows / ПК", "PC": "ПК" },
+    categories: { "Desktop Application": "Десктопний застосунок", "Web Development": "Веброзробка", "Game Development": "Розробка ігор" },
+    roles: ["Розробник програмного забезпечення", "Розробник лаунчерів", "Системи та інфраструктура", "Веб і API"],
+    projects: {
+      "furexa-launcher": {
+        description: "Власний ігровий лаунчер із керуванням завантаженнями, автоматичними оновленнями та сучасним інтерфейсом.",
+        overview: "Furexa Launcher — десктопний застосунок для централізованого керування і запуску ігор. Основна увага приділяється продуктивності, зручності та сучасному інтерфейсу.",
+        features: ["Сучасний десктопний інтерфейс", "Керування завантаженням ігор", "Система автоматичних оновлень", "Налаштування застосунку", "Керування бібліотекою ігор"],
+        architecture: "Застосунок створюється на C++ і Qt Quick. QML відповідає за інтерфейс, а C++ — за логіку застосунку та інтеграцію із системою."
+      },
+      "nextgen-forum": {
+        description: "Власна форумна платформа з авторизацією, категоріями, темами та окремим backend API.",
+        overview: "NextGen Forum — вебплатформа спільноти з власними frontend і backend. Архітектура передбачає облікові записи користувачів, категорії форуму та обговорення.",
+        features: ["Автентифікація користувачів", "Категорії форуму", "Підфоруми та теми", "REST API", "База даних PostgreSQL"],
+        architecture: "Frontend використовує Next.js, React і Tailwind CSS. Backend розробляється мовою Go з використанням Gin, а для зберігання даних використовується PostgreSQL."
+      },
+      "updateprice": {
+        description: "Десктопний застосунок для керування товарами та оновлення цін з інтегрованим API-сервісом.",
+        overview: "UpdatePrice — десктопний застосунок, створений для спрощення роботи з даними товарів та оновленням цін.",
+        features: ["Керування даними товарів", "Інтеграція з API", "Інтерфейс панелі керування", "Фонова обробка даних"],
+        architecture: "Застосунок використовує JavaFX для графічного інтерфейсу, а Java — для логіки програми та взаємодії з API."
+      },
+      "flamex-engine": {
+        description: "Амбітний проєкт зі створення власного ігрового рушія та середовища розробки.",
+        overview: "FlameX Engine — довгостроковий проєкт зі створення власної екосистеми розробки ігор із редактором, runtime та інтеграцією скриптової мови.",
+        features: ["Архітектура власного рушія", "Розробка редактора", "Аудіосистема runtime", "Інтеграція скриптової мови Wren"],
+        architecture: "Проєкт зосереджений на розробці модульної архітектури рушія з окремими runtime-системами та інструментами розробки."
+      },
+      "nextgen-rp": {
+        description: "Мультиплеєрний roleplay-проєкт із власними ігровими системами та супровідною інфраструктурою.",
+        overview: "NextGen RP — ігровий проєкт, орієнтований на створення мультиплеєрного roleplay-досвіду з власними ігровими системами.",
+        features: ["Концепція roleplay-геймплею", "Власні ігрові системи", "Мультиплеєрна інфраструктура"],
+        architecture: "Проєкт поєднує розробку гри із серверними системами та супровідною інфраструктурою."
+      }
+    }
+  },
+  en: {
+    navProjects: "Projects", navTech: "Tech", navContact: "Contact",
+    viewGithub: "View GitHub",
+    projectsTitle: "Projects",
+    projectsSubtitle: "{t.projectsSubtitle}",
+    platform: "Platform", developmentStage: "Development stage",
+    documentation: "View Documentation",
+    previous: "Previous screenshot", next: "Next screenshot",
+    overview: "Overview", features: "Features", technologies: "Technologies",
+    architecture: "Architecture", contents: "CONTENTS",
+    introduction: "{t.introduction}", capabilities: "{t.capabilities}",
+    techStack: "{t.techStack}", technicalDetails: "{t.technicalDetails}",
+    techTitle: "Tech Stack", contactTitle: "Contact",
+    email: "Email", github: "GitHub",
+    footer: "Software Developer",
+    stages: { "In Development": "In Development", "Development": "Development", "Early Development": "Early Development" },
+    platforms: { "Windows": "Windows", "Web": "Web", "Windows / PC": "Windows / PC", "PC": "PC" },
+    categories: { "Desktop Application": "Desktop Application", "Web Development": "Web Development", "Game Development": "Game Development" },
+    roles: ["Software Developer", "Launcher Developer", "Systems / Infrastructure", "Web & API"],
+    projects: {}
+  },
+  pl: {
+    navProjects: "Projekty", navTech: "Technologie", navContact: "Kontakt",
+    viewGithub: "Zobacz GitHub",
+    projectsTitle: "Projekty",
+    projectsSubtitle: "Wybrane projekty, aplikacje i prace programistyczne.",
+    platform: "Platforma", developmentStage: "Etap rozwoju",
+    documentation: "Zobacz dokumentację",
+    previous: "Poprzedni zrzut ekranu", next: "Następny zrzut ekranu",
+    overview: "Przegląd", features: "Funkcje", technologies: "Technologie",
+    architecture: "Architektura", contents: "SPIS TREŚCI",
+    introduction: "01 / WPROWADZENIE", capabilities: "02 / MOŻLIWOŚCI",
+    techStack: "03 / TECHNOLOGIE", technicalDetails: "04 / SZCZEGÓŁY TECHNICZNE",
+    techTitle: "Technologie", contactTitle: "Kontakt",
+    email: "E-mail", github: "GitHub",
+    footer: "Programista",
+    stages: { "In Development": "W trakcie rozwoju", "Development": "Rozwój", "Early Development": "Wczesny etap rozwoju" },
+    platforms: { "Windows": "Windows", "Web": "Sieć", "Windows / PC": "Windows / PC", "PC": "PC" },
+    categories: { "Desktop Application": "Aplikacja desktopowa", "Web Development": "Tworzenie stron", "Game Development": "Tworzenie gier" },
+    roles: ["Programista", "Twórca launcherów", "Systemy / Infrastruktura", "Web i API"],
+    projects: {
+      "furexa-launcher": {
+        description: "Własny launcher gier z zarządzaniem pobieraniem, automatycznymi aktualizacjami i nowoczesnym interfejsem.",
+        overview: "Furexa Launcher to aplikacja desktopowa służąca do centralnego zarządzania grami i ich uruchamiania. Projekt koncentruje się na wydajności, wygodzie i nowoczesnym interfejsie.",
+        features: ["Nowoczesny interfejs desktopowy", "Zarządzanie pobieraniem gier", "System automatycznych aktualizacji", "Ustawienia aplikacji", "Zarządzanie biblioteką gier"],
+        architecture: "Aplikacja jest tworzona w C++ i Qt Quick. QML obsługuje interfejs, a C++ logikę aplikacji i integrację z systemem."
+      },
+      "nextgen-forum": {
+        description: "Własna platforma forum z uwierzytelnianiem, kategoriami, tematami i dedykowanym backendowym API.",
+        overview: "NextGen Forum to internetowa platforma społecznościowa z własnym frontendem i backendem. Architektura obsługuje konta użytkowników, kategorie forum i dyskusje.",
+        features: ["Uwierzytelnianie użytkowników", "Kategorie forum", "Podfora i tematy", "REST API", "Baza danych PostgreSQL"],
+        architecture: "Frontend wykorzystuje Next.js, React i Tailwind CSS. Backend jest rozwijany w Go z użyciem Gin, a dane przechowuje PostgreSQL."
+      },
+      "updateprice": {
+        description: "Aplikacja desktopowa do zarządzania produktami i aktualizacji cen ze zintegrowaną usługą API.",
+        overview: "UpdatePrice to aplikacja desktopowa stworzona w celu uproszczenia pracy z danymi produktów i aktualizacją cen.",
+        features: ["Zarządzanie danymi produktów", "Integracja z API", "Interfejs panelu", "Przetwarzanie danych w tle"],
+        architecture: "Aplikacja wykorzystuje JavaFX do interfejsu graficznego, a Javę do logiki programu i komunikacji z API."
+      },
+      "flamex-engine": {
+        description: "Ambitny projekt skoncentrowany na stworzeniu własnego silnika gier i środowiska programistycznego.",
+        overview: "FlameX Engine to długoterminowy projekt mający na celu stworzenie własnego ekosystemu do tworzenia gier z edytorem, runtime i integracją skryptów.",
+        features: ["Architektura własnego silnika", "Tworzenie edytora", "System audio runtime", "Integracja języka skryptowego Wren"],
+        architecture: "Projekt koncentruje się na modułowej architekturze silnika z oddzielnymi systemami runtime i narzędziami programistycznymi."
+      },
+      "nextgen-rp": {
+        description: "Wieloosobowy projekt roleplay z własnymi systemami rozgrywki i infrastrukturą.",
+        overview: "NextGen RP to projekt gry skupiający się na stworzeniu wieloosobowego doświadczenia roleplay z własnymi systemami rozgrywki.",
+        features: ["Koncepcja rozgrywki roleplay", "Własne systemy gry", "Infrastruktura multiplayer"],
+        architecture: "Projekt łączy tworzenie gry z systemami serwerowymi i infrastrukturą pomocniczą."
+      }
+    }
+  }
+} as const;
+
+const LanguageContext = React.createContext<{
+  language: Language;
+  setLanguage: (language: Language) => void;
+} | null>(null);
+
+function useLanguage() {
+  const context = React.useContext(LanguageContext);
+  if (!context) throw new Error("useLanguage must be used inside LanguageContext.Provider");
+  return context;
+}
+
+function LanguageSwitcher() {
+  const { language, setLanguage } = useLanguage();
+  return (
+    <div className="language-switcher" aria-label="Select language">
+      {(["ua", "en", "pl"] as Language[]).map((code) => (
+        <button
+          key={code}
+          type="button"
+          className={`language-option ${language === code ? "active" : ""}`}
+          onClick={() => setLanguage(code)}
+          aria-pressed={language === code}
+        >
+          {code.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function getText(language: Language) {
+  return translations[language];
+}
+
+function localizeProject(project: Project, language: Language): Project {
+  const localized = (translations[language].projects as Record<string, any>)[project.id];
+  if (!localized) return project;
+  return { ...project, ...localized };
+}
+
 const technologies = [
   "C++",
   "C#",
@@ -224,19 +399,25 @@ function ParticleBackground() {
 }
 
 function Navbar() {
+  const { language } = useLanguage();
+  const t = getText(language);
   return (
     <nav>
       <span className="logo">ElVolodya</span>
-      <div>
-        <a href="#projects">Projects</a>
-        <a href="#tech">Tech</a>
-        <a href="#contact">Contact</a>
+      <div className="nav-right">
+        <LanguageSwitcher />
+        <a href="#projects">{t.navProjects}</a>
+        <a href="#tech">{t.navTech}</a>
+        <a href="#contact">{t.navContact}</a>
       </div>
     </nav>
   );
 }
 
 function Hero() {
+  const { language } = useLanguage();
+  const t = getText(language);
+  const roles = t.roles;
   const [roleIndex, setRoleIndex] = useState(0);
   const [text, setText] = useState("");
   const [deleting, setDeleting] = useState(false);
@@ -277,7 +458,7 @@ function Hero() {
         target="_blank"
         rel="noreferrer"
       >
-        View GitHub
+        {t.viewGithub}
       </a>
     </section>
   );
@@ -290,6 +471,10 @@ function ProjectCard({
   project: Project;
   onDocumentation: (project: Project) => void;
 }) {
+  const { language } = useLanguage();
+  const t = getText(language);
+  const displayProject = localizeProject(project, language);
+
   const [activeImage, setActiveImage] = useState(0);
 
   const changeImage = (direction: number) => {
@@ -313,7 +498,7 @@ function ProjectCard({
             <button
               className="gallery-arrow gallery-prev"
               onClick={() => changeImage(-1)}
-              aria-label="Previous screenshot"
+              aria-label={t.previous}
             >
               ‹
             </button>
@@ -321,7 +506,7 @@ function ProjectCard({
             <button
               className="gallery-arrow gallery-next"
               onClick={() => changeImage(1)}
-              aria-label="Next screenshot"
+              aria-label={t.next}
             >
               ›
             </button>
@@ -350,24 +535,24 @@ function ProjectCard({
       <div className="project-info">
         <div className="project-heading">
           <div>
-            <span className="project-category">{project.category}</span>
+            <span className="project-category">{t.categories[project.category as keyof typeof t.categories]}</span>
             <h3>{project.title}</h3>
           </div>
 
-          <span className="project-status">{project.stage}</span>
+          <span className="project-status">{t.stages[project.stage as keyof typeof t.stages]}</span>
         </div>
 
-        <p className="project-description">{project.description}</p>
+        <p className="project-description">{displayProject.description}</p>
 
         <div className="project-details">
           <div>
-            <span>Platform</span>
-            <strong>{project.platform}</strong>
+            <span>{t.platform}</span>
+            <strong>{t.platforms[project.platform as keyof typeof t.platforms]}</strong>
           </div>
 
           <div>
-            <span>Development stage</span>
-            <strong>{project.stage}</strong>
+            <span>{t.developmentStage}</span>
+            <strong>{t.stages[project.stage as keyof typeof t.stages]}</strong>
           </div>
         </div>
 
@@ -381,7 +566,7 @@ function ProjectCard({
           className="documentation-btn"
           onClick={() => onDocumentation(project)}
         >
-          <span>View Documentation</span>
+          <span>{t.documentation}</span>
           <span>↗</span>
         </button>
       </div>
@@ -396,6 +581,10 @@ function Documentation({
   project: Project;
   onClose: () => void;
 }) {
+  const { language } = useLanguage();
+  const t = getText(language);
+  const displayProject = localizeProject(project, language);
+
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
@@ -429,33 +618,33 @@ function Documentation({
 
         <div className="docs-content">
           <aside className="docs-sidebar">
-            <span>CONTENTS</span>
-            <a href="#docs-overview">Overview</a>
-            <a href="#docs-features">Features</a>
-            <a href="#docs-technologies">Technologies</a>
-            <a href="#docs-architecture">Architecture</a>
+            <span>{t.contents}</span>
+            <a href="#docs-overview">{t.overview}</a>
+            <a href="#docs-features">{t.features}</a>
+            <a href="#docs-technologies">{t.technologies}</a>
+            <a href="#docs-architecture">{t.architecture}</a>
           </aside>
 
           <main className="docs-main">
             <section id="docs-overview">
-              <span className="docs-label">01 / INTRODUCTION</span>
-              <h2>Overview</h2>
-              <p>{project.overview}</p>
+              <span className="docs-label">{t.introduction}</span>
+              <h2>{t.overview}</h2>
+              <p>{displayProject.overview}</p>
             </section>
 
             <section id="docs-features">
-              <span className="docs-label">02 / CAPABILITIES</span>
-              <h2>Features</h2>
+              <span className="docs-label">{t.capabilities}</span>
+              <h2>{t.features}</h2>
               <ul>
-                {project.features.map((feature) => (
+                {displayProject.features.map((feature) => (
                   <li key={feature}>{feature}</li>
                 ))}
               </ul>
             </section>
 
             <section id="docs-technologies">
-              <span className="docs-label">03 / TECH STACK</span>
-              <h2>Technologies</h2>
+              <span className="docs-label">{t.techStack}</span>
+              <h2>{t.technologies}</h2>
               <div className="docs-tech">
                 {project.technologies.map((technology) => (
                   <span key={technology}>{technology}</span>
@@ -464,13 +653,13 @@ function Documentation({
             </section>
 
             <section id="docs-architecture">
-              <span className="docs-label">04 / TECHNICAL DETAILS</span>
-              <h2>Architecture</h2>
-              <p>{project.architecture}</p>
+              <span className="docs-label">{t.technicalDetails}</span>
+              <h2>{t.architecture}</h2>
+              <p>{displayProject.architecture}</p>
             </section>
 
             <footer className="docs-footer">
-              {project.title} — Project Documentation
+              {project.title} — {t.documentation}
             </footer>
           </main>
         </div>
@@ -480,14 +669,16 @@ function Documentation({
 }
 
 function Projects() {
+  const { language } = useLanguage();
+  const t = getText(language);
   const [selectedProject, setSelectedProject] =
     useState<Project | null>(null);
 
   return (
     <section className="section" id="projects">
-      <h2>Projects</h2>
+      <h2>{t.projectsTitle}</h2>
       <p className="section-subtitle">
-        Selected projects, applications and development work.
+        {t.projectsSubtitle}
       </p>
 
       <div className="projects-list">
@@ -511,9 +702,11 @@ function Projects() {
 }
 
 function TechStack() {
+  const { language } = useLanguage();
+  const t = getText(language);
   return (
     <section className="section" id="tech">
-      <h2>Tech Stack</h2>
+      <h2>{t.techTitle}</h2>
       <div className="tech">
         {technologies.map((technology) => (
           <span key={technology}>{technology}</span>
@@ -524,16 +717,18 @@ function TechStack() {
 }
 
 function Contact() {
+  const { language } = useLanguage();
+  const t = getText(language);
   return (
     <section className="section" id="contact">
-      <h2>Contact</h2>
+      <h2>{t.contactTitle}</h2>
 
       <p>
-        Email: <a href="mailto:vova.elyk@gmail.com">vova.elyk@gmail.com</a>
+        {t.email}: <a href="mailto:vova.elyk@gmail.com">vova.elyk@gmail.com</a>
       </p>
 
       <p>
-        GitHub:{" "}
+        {t.github}:{" "}
         <a
           href="https://github.com/EllVolodya"
           target="_blank"
@@ -547,12 +742,30 @@ function Contact() {
 }
 
 function Footer() {
-  return <footer>© 2026 ElVolodya — Software Developer</footer>;
+  const { language } = useLanguage();
+  const t = getText(language);
+  return <footer>© 2026 ElVolodya — {t.footer}</footer>;
 }
 
 function App() {
+  const [language, setLanguageState] = useState<Language>(() => {
+    const saved = localStorage.getItem("portfolio-language");
+    return saved === "ua" || saved === "en" || saved === "pl" ? saved : "en";
+  });
+
+  const setLanguage = (nextLanguage: Language) => {
+    setLanguageState(nextLanguage);
+    localStorage.setItem("portfolio-language", nextLanguage);
+    document.documentElement.lang = nextLanguage === "ua" ? "uk" : nextLanguage;
+  };
+
+  useEffect(() => {
+    document.documentElement.lang = language === "ua" ? "uk" : language;
+  }, [language]);
+
   return (
-    <>
+    <LanguageContext.Provider value={{ language, setLanguage }}>
+      <>
       <ParticleBackground />
       <div className="glow" />
       <div className="glow2" />
@@ -567,7 +780,8 @@ function App() {
       </main>
 
       <Footer />
-    </>
+      </>
+    </LanguageContext.Provider>
   );
 }
 

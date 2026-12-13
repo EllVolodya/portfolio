@@ -773,4 +773,36 @@ footer {
   .docs-header h2 {
     font-size: 19px;
   }
+
+  .language-switcher {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .language-option {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #9ca3af;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .language-option:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .language-option.active {
+    color: white;
+    background: #6366f1;
+  }
 }
