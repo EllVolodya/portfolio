@@ -1,5 +1,6 @@
 
-import { useLanguage, Language } from "./context/LanguageContext";
+import { useLanguage } from "./context/LanguageContext";
+import type { Language } from "./context/LanguageContext";
 
 const languages: { code: Language; label: string }[] = [
   { code: "ua", label: "UA" },
